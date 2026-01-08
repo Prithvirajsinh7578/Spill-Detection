@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spill Detection | IoT Project</title>
+
+<link rel="stylesheet" href="static/styles.css" />
+</head>
+
+<body {% if output_image %}data-output-image="true"{% endif %}>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+  <div class="loader"></div>
+</div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <h1 class="site-title">
+    Spill Detection
+    <span class="subtitle">IoT Project</span>
+  </h1>
+</header>
+
+<!-- MENU -->
+<div class="menu-grid" id="menuGrid">
+
+  <div class="menu-item" data-section="live-detector">
+    <h3>Live Detector</h3>
+  </div>
+
+  <div class="menu-item" data-section="upload-photo">
+    <h3>Upload Photo</h3>
+  </div>
+
+  <div class="menu-item" data-section="documentation">
+    <h3>Documentation</h3>
+  </div>
+
+  <div class="menu-item" data-section="about">
+    <h3>About</h3>
+  </div>
+
+</div>
+
+<footer id="mainFooter">
+  <p>© 2025 Spill Detection Project</p>
+</footer>
+
+<!-- LIVE DETECTOR -->
+<section id="live-detector" class="content-section">
+  <div class="section-header-small">Live Detector</div>
+
+  <h2>Live Spill Detection</h2>
+
+  <label>Select Camera Source</label>
+  <select id="cameraSelect">
+    <option value="webcam">Laptop Camera</option>
+    <option value="esp32">ESP32-CAM</option>
+  </select>
+
+  <button id="startLive">Start Live Detection</button>
+  <button id="stopLive" style="display:none;">Stop Live Detection</button>
+
+  <div class="live-container">
+      <img id="liveFeed" class="result-img" style="display:none;" />
+  </div>
+
+  <button class="back-btn" onclick="backToMenu()">Back</button>
+</section>
+
+<!-- UPLOAD PHOTO -->
+<section id="upload-photo" class="content-section">
+  <div class="section-header-small">Upload Photo</div>
+
+  <h2>Upload Image for Detection</h2>
+
+<form method="POST" action="/upload_image" enctype="multipart/form-data">
+  <input type="file" name="image" accept="image/*" required />
+  <button type="submit">Detect</button>
+</form>
+
+
+  {% if output_image %}
+    <img src="/static/{{ output_image }}" class="result-img" />
+  {% endif %}
+
+  <button class="back-btn" onclick="backToMenu()">Back</button>
+</section>
+
+<!-- DOCUMENTATION -->
+<section id="documentation" class="content-section">
+  <div class="section-header-small">Documentation</div>
+
+  <h2>Project Documentation</h2>
+  <p>
+    This section will include system architecture, hardware setup,
+    model details, and workflow documentation.
+  </p>
+
+  <button class="back-btn" onclick="backToMenu()">Back</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="content-section">
+  <div class="section-header-small">About</div>
+
+  <h2>About the Project</h2>
+  <p>
+    Spill Detection is an IoT-based solution designed to detect liquid
+    spills using computer vision and real-time camera feeds.
+  </p>
+
+  <button class="back-btn" onclick="backToMenu()">Back</button>
+</section>
+
+<script src="static/script.js"></script>
+</body>
+</html>
+    
